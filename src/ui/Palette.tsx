@@ -13,7 +13,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const results = useMemo(() => searchAtlas(atlas, deferredQ, 30), [atlas, deferredQ]);
-  // When a hit comes from a later sense (缠绕 on `wind`), show that sense, not
+  // When a hit comes from a later sense (纏繞 on `wind`), show that sense, not
   // the first one — otherwise the result looks unrelated to what was typed.
   const term = deferredQ.trim();
   const gloss = (w: WordRef) => (isChinese(term) ? (matchSense(w, term)?.sense ?? w.zh) : w.zh);
@@ -32,13 +32,13 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   };
   return (
     <div className="palette-root" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="搜索单词">
+      <div className="palette" role="dialog" aria-modal="true" aria-label="搜尋單字">
         <label className="palette-input">
           <Search size={20} />
           <input
             ref={input}
             value={q}
-            placeholder="搜索英文或中文，例如 serendipity / 环境"
+            placeholder="搜尋英文或中文，例如 serendipity / 環境"
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Escape") onClose();
@@ -78,11 +78,11 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
               {i === sel && <CornerDownLeft size={15} className="palette-enter" />}
             </li>
           ))}
-          {deferredQ && !results.length && <li className="palette-empty">没有找到「{deferredQ}」</li>}
+          {deferredQ && !results.length && <li className="palette-empty">沒有找到「{deferredQ}」</li>}
           {!q && (
             <li className="palette-hint">
-              {atlas.count.toLocaleString()} 个词条 · 支持英文前缀与全部中文义项搜索 · <kbd>↑</kbd>
-              <kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开
+              {atlas.count.toLocaleString()} 個詞條 · 支援英文前綴與全部中文義項搜尋 · <kbd>↑</kbd>
+              <kbd>↓</kbd> 選擇 <kbd>↵</kbd> 打開
             </li>
           )}
         </ul>

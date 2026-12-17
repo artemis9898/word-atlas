@@ -1,5 +1,5 @@
-name: 使用问题 / Bug report
-description: 反馈开源版代码或界面中的可复现问题 / Report a reproducible bug in the open-source edition
+name: 使用問題 / Bug report
+description: 回饋開源版程式碼或介面中的可重現問題 / Report a reproducible bug in the open-source edition
 title: "[Bug] "
 labels:
   - bug
@@ -7,17 +7,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢反馈！请尽量提供清晰的复现步骤，方便定位问题。
-        请勿上传 API 密钥或包含私人学习数据的备份文件。
-        > 如涉及 **iOS App Store 版**（独立维护），请改用 [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions) 反馈。
+        感謝回饋！請儘量提供清晰的重現步驟，方便定位問題。
+        請勿上傳 API 金鑰或包含私人學習資料的備份檔案。
+        > 如涉及 **iOS App Store 版**（獨立維護），請改用 [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions) 回饋。
 
   - type: dropdown
     id: edition
     attributes:
-      label: 运行版本 / Edition
+      label: 運行版本 / Edition
       options:
-        - GitHub 开源版（本地运行 / 自托管）
-        - 在线预览网站（0xlei.tech/words）
+        - GitHub 開源版（本機執行 / 自託管）
+        - 線上預覽網站（0xlei.tech/words）
         - 其他派生版本 / Fork
     validations:
       required: true
@@ -25,7 +25,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: 提交号或访问地址 / Commit SHA or URL
+      label: 提交號或訪問地址 / Commit SHA or URL
       placeholder: "例如：4aa9d43 或 http://localhost:5188"
     validations:
       required: false
@@ -33,33 +33,33 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: 问题描述 / Description
-      description: 简述遇到了什么问题 / Briefly describe the bug.
+      label: 問題描述 / Description
+      description: 簡述遇到了什麼問題 / Briefly describe the bug.
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: 复现步骤 / Steps to reproduce
+      label: 重現步驟 / Steps to reproduce
       placeholder: |
-        1. 打开页面……
-        2. 点击……
-        3. 观察到……
+        1. 打開頁面……
+        2. 點擊……
+        3. 觀察到……
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: 预期与实际结果 / Expected vs actual behavior
+      label: 預期與實際結果 / Expected vs actual behavior
     validations:
       required: true
 
   - type: input
     id: environment
     attributes:
-      label: 设备与浏览器 / Device & Browser
+      label: 設備與瀏覽器 / Device & Browser
       placeholder: "例如：macOS 15 + Chrome 134 / iPhone 15 + Safari"
     validations:
       required: true
@@ -67,7 +67,7 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: 截图或控制台日志 / Screenshots or console logs
-      description: 可选。切勿包含密钥或个人备份 JSON。
+      label: 截圖或控制檯日誌 / Screenshots or console logs
+      description: 可選。切勿包含金鑰或個人備份 JSON。
     validations:
       required: false

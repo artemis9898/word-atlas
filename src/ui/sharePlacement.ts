@@ -2,8 +2,8 @@ import type { PlacementResult } from "../lib/placement";
 import { toast } from "./Toast";
 import { shareOrDownloadPng } from "./share";
 
-const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
-const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+const SERIF = '"Fraunces Variable", "Songti TC", "Noto Serif TC", "Songti SC", "Noto Serif SC", Georgia, serif';
+const SANS = '-apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 
 const BAR_COLORS = [
@@ -132,7 +132,7 @@ export async function renderPlacementCard(result: PlacementResult, date = new Da
   // 2. Top editorial header
   ctx.fillStyle = "#E8B65A";
   ctx.font = `600 24px ${SANS}`;
-  ctx.fillText("词光 · 2 分钟词汇定级报告", pad, 108);
+  ctx.fillText("詞光 · 2 分鐘詞彙定級報告", pad, 108);
 
   const dateStr = formatDate(date);
   ctx.fillStyle = "rgba(242, 235, 221, 0.52)";
@@ -147,13 +147,13 @@ export async function renderPlacementCard(result: PlacementResult, date = new Da
   ctx.textAlign = "center";
   ctx.fillStyle = "rgba(242, 235, 221, 0.65)";
   ctx.font = `500 26px ${SANS}`;
-  ctx.fillText("估算英语词汇量", W / 2, 212);
+  ctx.fillText("估算英語詞彙量", W / 2, 212);
 
   const vocabText = `~${result.estimatedVocab.toLocaleString("en-US")}`;
   ctx.font = `600 138px ${SERIF}`;
   const numW = ctx.measureText(vocabText).width;
   ctx.font = `500 40px ${SANS}`;
-  const unitW = ctx.measureText(" 词").width;
+  const unitW = ctx.measureText(" 詞").width;
   const startX = W / 2 - (numW + unitW) / 2;
 
   ctx.textAlign = "left";
@@ -167,11 +167,11 @@ export async function renderPlacementCard(result: PlacementResult, date = new Da
 
   ctx.fillStyle = "rgba(242, 235, 221, 0.8)";
   ctx.font = `500 40px ${SANS}`;
-  ctx.fillText(" 词", startX + numW, 356);
+  ctx.fillText(" 詞", startX + numW, 356);
 
   // Pill badges row: CEFR level + Recommended start / IELTS reference
   const badge1 = `CEFR ${result.cefrCode} · ${result.cefrName}`;
-  const badge2 = `推荐起点 ${result.startCode} · 雅思参考 ${result.ieltsBand}`;
+  const badge2 = `推薦起點 ${result.startCode} · 雅思參考 ${result.ieltsBand}`;
   ctx.font = `600 26px ${SANS}`;
   const b1W = ctx.measureText(badge1).width + 48;
   const b2W = ctx.measureText(badge2).width + 48;
@@ -234,9 +234,9 @@ export async function renderPlacementCard(result: PlacementResult, date = new Da
 
   ctx.fillStyle = "rgba(242, 235, 221, 0.85)";
   ctx.font = `600 26px ${SANS}`;
-  ctx.fillText("CEFR 六阶掌握度", cardX + 42, cardY + 58);
+  ctx.fillText("CEFR 六階掌握度", cardX + 42, cardY + 58);
 
-  const overallText = `综合掌握 ${Math.round(result.overallMastery * 100)}%`;
+  const overallText = `綜合掌握 ${Math.round(result.overallMastery * 100)}%`;
   ctx.fillStyle = "#E8B65A";
   ctx.font = `500 24px ${SANS}`;
   ctx.fillText(overallText, cardX + cardW - 42 - ctx.measureText(overallText).width, cardY + 58);
@@ -273,7 +273,7 @@ export async function renderPlacementCard(result: PlacementResult, date = new Da
       ctx.fillStyle = "#F7DA97";
       ctx.font = `600 16px ${SANS}`;
       ctx.textAlign = "center";
-      ctx.fillText("起点", cardX + 174, ry + 15);
+      ctx.fillText("起點", cardX + 174, ry + 15);
       ctx.restore();
       ctx.textAlign = "left";
     }
@@ -312,9 +312,9 @@ export async function renderPlacementCard(result: PlacementResult, date = new Da
 
   ctx.fillStyle = "#F2EBDD";
   ctx.font = `600 34px ${SERIF}`;
-  ctx.fillText("词光 · Word Atlas", pad, H - 76);
+  ctx.fillText("詞光 · Word Atlas", pad, H - 76);
 
-  const tagline = "一词一画，点亮雅思";
+  const tagline = "一詞一畫，點亮雅思";
   ctx.fillStyle = "rgba(232, 182, 90, 0.8)";
   ctx.font = `400 26px ${SANS}`;
   ctx.fillText(tagline, W - pad - ctx.measureText(tagline).width, H - 78);
@@ -332,10 +332,10 @@ export async function sharePlacementCard(result: PlacementResult, date = new Dat
     await shareOrDownloadPng(
       blob,
       `word-atlas-placement-${result.cefrCode.toLowerCase()}-${stamp}.png`,
-      "定级分享卡已保存",
-      `词光词汇定级 · ${result.cefrCode} (~${result.estimatedVocab.toLocaleString("en-US")} 词)`,
+      "定級分享卡已儲存",
+      `詞光詞彙定級 · ${result.cefrCode} (~${result.estimatedVocab.toLocaleString("en-US")} 詞)`,
     );
   } catch {
-    toast("定级分享卡生成失败，请稍后再试", "warn");
+    toast("定級分享卡生成失敗，請稍後再試", "warn");
   }
 }

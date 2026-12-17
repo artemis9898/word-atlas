@@ -112,7 +112,7 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
         mins,
         level: intensityLevel(r),
         isToday: key === todayStr,
-        label: `${key}：答题 ${r} 次 · 新词 ${n} 个 · ${mins} 分钟`,
+        label: `${key}：答題 ${r} 次 · 新詞 ${n} 個 · ${mins} 分鐘`,
       };
       slots.push(cell);
       byKey.set(key, cell);
@@ -138,16 +138,16 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
   return (
     <div className="starlight-heatmap" onMouseLeave={() => setActiveKey(null)}>
       <div className="hm-head">
-        <h3 className="eyebrow">90 天星光学习日历</h3>
-        <ul className="hm-kpis" aria-label="近 90 天学习统计">
+        <h3 className="eyebrow">90 天星光學習日曆</h3>
+        <ul className="hm-kpis" aria-label="近 90 天學習統計">
           <li>
-            活跃 <strong>{model.activeDays}</strong> 天
+            活躍 <strong>{model.activeDays}</strong> 天
           </li>
           <li>
-            累计答题 <strong>{model.totalReviews.toLocaleString()}</strong> 次
+            累計答題 <strong>{model.totalReviews.toLocaleString()}</strong> 次
           </li>
           <li>
-            最长连胜 <strong>{model.longestStreak}</strong> 天
+            最長連勝 <strong>{model.longestStreak}</strong> 天
           </li>
         </ul>
       </div>
@@ -166,7 +166,7 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
             ))}
           </div>
 
-          <div className="hm-grid" role="group" aria-label="过去 91 天每日学习热力图">
+          <div className="hm-grid" role="group" aria-label="過去 91 天每日學習熱力圖">
             {model.slots.map((slot) => {
               if (slot.kind === "spacer") {
                 return <span key={slot.key} className="hm-spacer" aria-hidden="true" />;
@@ -200,7 +200,7 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
 
       <div className="hm-foot">
         <output className={`hm-readout ${activeCell ? "" : "is-idle"}`} aria-live="polite">
-          {activeCell ? activeCell.label : "悬停或点选格子查看当日详情 · 「长期记住」指记忆稳定度超过 21 天"}
+          {activeCell ? activeCell.label : "懸停或點選格子檢視當日詳情 · 「長期記住」指記憶穩定度超過 21 天"}
         </output>
         <div className="hm-legend" aria-hidden="true">
           <span>少</span>

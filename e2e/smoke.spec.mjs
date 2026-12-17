@@ -205,15 +205,15 @@ async function main() {
       assert.ok(((await cta.textContent()) || "").trim().length > 0, "Expected non-empty journey CTA");
     });
 
-    await runJourney("2. Atlas Search & multi-sense lookup ('缠绕' -> 'wind' sheet)", async () => {
+    await runJourney("2. Atlas Search & multi-sense lookup ('纏繞' -> 'wind' sheet)", async () => {
       await page.goto(`${BASE_URL}/#/atlas`, { waitUntil: "domcontentloaded" });
       await page.locator(".page.atlas").waitFor({ state: "visible", timeout: 10_000 });
 
-      const searchInput = page.locator('.page.atlas input[placeholder*="搜索"]');
+      const searchInput = page.locator('.page.atlas input[placeholder*="搜尋"]');
       await searchInput.waitFor({ state: "visible", timeout: 5_000 });
-      await searchInput.fill("缠绕");
+      await searchInput.fill("纏繞");
 
-      // PR #41: secondary Chinese sense "缠绕" must match headword "wind".
+      // PR #41: secondary Chinese sense "纏繞" must match headword "wind".
       const windTile = page
         .locator(".vgrid button.tile")
         .filter({ has: page.locator(".tile-word", { hasText: /^wind$/ }) })
@@ -232,7 +232,7 @@ async function main() {
       const senseCount = await senses.count();
       assert.ok(senseCount >= 2, `Expected multiple senses for 'wind', got ${senseCount}`);
       const sensesText = (await sheet.locator("ol.senses").textContent()) || "";
-      assert.match(sensesText, /缠绕/, `Expected 'wind' senses to contain '缠绕', got: ${sensesText}`);
+      assert.match(sensesText, /纏繞/, `Expected 'wind' senses to contain '纏繞', got: ${sensesText}`);
 
       await sheet.locator("button.sheet-close").click();
       await sheet.waitFor({ state: "detached", timeout: 5_000 });
@@ -256,7 +256,7 @@ async function main() {
       }
 
       // Pause and return to Today cleanly.
-      await page.locator('.learn-top button[aria-label="暂停并返回"]').click();
+      await page.locator('.learn-top button[aria-label="暫停並返回"]').click();
       await page.locator(".page.today").waitFor({ state: "visible", timeout: 10_000 });
     });
 
@@ -267,9 +267,9 @@ async function main() {
       const modeCount = await page.locator(".mode-cards .mode-card").count();
       assert.equal(modeCount, 3, `Expected 3 practice mode cards, got ${modeCount}`);
 
-      const startRound = page.locator(".page.practice button.btn-primary", { hasText: "开始一轮" });
+      const startRound = page.locator(".page.practice button.btn-primary", { hasText: "開始一輪" });
       await startRound.waitFor({ state: "visible", timeout: 5_000 });
-      assert.ok(await startRound.isEnabled(), "Expected '开始一轮' button to be enabled");
+      assert.ok(await startRound.isEnabled(), "Expected '開始一輪' button to be enabled");
       await startRound.click();
 
       await page.locator(".page.practice.typing .typing-stage").waitFor({ state: "visible", timeout: 10_000 });

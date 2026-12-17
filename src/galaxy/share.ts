@@ -2,9 +2,9 @@ import { toast } from "../ui/Toast";
 import { shareOrDownloadPng } from "../ui/share";
 
 const SERIF =
-  '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
+  '"Fraunces Variable", "Songti TC", "Noto Serif TC", "Songti SC", "Noto Serif SC", Georgia, serif';
 const SANS =
-  '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+  '-apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 /** "My word galaxy": the live render framed as a 4:5 poster. */
 export async function shareGalaxy(
@@ -49,14 +49,14 @@ export async function shareGalaxy(
     const pad = 72;
     g.fillStyle = "rgba(243,236,223,.62)";
     g.font = `500 28px ${SANS}`;
-    g.fillText("我的词汇星图", pad, 1110);
+    g.fillText("我的詞彙星圖", pad, 1110);
     g.fillStyle = "#f3ecdf";
     g.font = `600 76px ${SERIF}`;
-    g.fillText(`已点亮 ${lit.toLocaleString()} 颗星`, pad, 1196);
+    g.fillText(`已點亮 ${lit.toLocaleString()} 顆星`, pad, 1196);
     g.font = `400 28px ${SANS}`;
     g.fillStyle = "rgba(243,236,223,.6)";
     g.fillText(
-      `共 ${total.toLocaleString()} 个雅思词 · 每学会一个，就点亮一颗`,
+      `共 ${total.toLocaleString()} 個雅思詞 · 每學會一個，就點亮一顆`,
       pad,
       1248,
     );
@@ -64,17 +64,17 @@ export async function shareGalaxy(
     g.fillRect(pad, H - 66, W - pad * 2, 1);
     g.fillStyle = "#f3ecdf";
     g.font = `600 30px ${SERIF}`;
-    g.fillText("词光 · Word Atlas", pad, H - 26);
+    g.fillText("詞光 · Word Atlas", pad, H - 26);
     g.font = `400 24px ${SANS}`;
     g.fillStyle = "rgba(243,236,223,.55)";
-    const tag = "一词一画，点亮雅思";
+    const tag = "一詞一畫，點亮雅思";
     g.fillText(tag, W - pad - g.measureText(tag).width, H - 28);
     const blob = await new Promise<Blob | null>((r) =>
       c.toBlob(r, "image/png"),
     );
     if (!blob) throw new Error("no blob");
-    await shareOrDownloadPng(blob, "word-atlas-galaxy.png", "星图已保存");
+    await shareOrDownloadPng(blob, "word-atlas-galaxy.png", "星圖已儲存");
   } catch {
-    toast("星图生成失败", "warn");
+    toast("星圖生成失敗", "warn");
   }
 }

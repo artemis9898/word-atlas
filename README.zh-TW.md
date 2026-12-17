@@ -9,7 +9,7 @@
 
 7,298 個雅思高頻單字 · 原創場景插畫 · 英美雙語發音 · FSRS 間隔複習
 
-[**立即體驗網頁版 ↗**](https://0xlei.tech/words/)　 /　 [48 秒宣傳片](docs/assets/launch.mp4)　 /　 [下載詞庫](data/)　 /　 [简体中文](README.md)　 /　 [English](README.en.md)　 /　 [日本語](README.ja.md)　 /　 [한국어](README.ko.md)
+[**立即體驗網頁版 ↗**](https://0xlei.tech/words/)　 /　 [48 秒宣傳片](docs/assets/launch.mp4)　 /　 [下載詞庫](data/)　 /　 [繁體中文完整版](README.md)　 /　 [English](README.en.md)　 /　 [日本語](README.ja.md)　 /　 [한국어](README.ko.md)
 
 <br>
 

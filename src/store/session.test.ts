@@ -38,7 +38,7 @@ const dueCard = (due: number): CardState => ({
 });
 
 test("never offers a distractor that shares any meaning with the answer", () => {
-  const spring = w("spring", "n. 春天；弹簧 | n. 泉水");
+  const spring = w("spring", "n. 春天；彈簧 | n. 泉水");
   const fountain = w("fountain", "n. 泉水"); // 泉水 is a *secondary* sense of spring
   const clean1 = w("summer", "n. 夏天");
   const clean2 = w("winter", "n. 冬天");
@@ -50,18 +50,18 @@ test("never offers a distractor that shares any meaning with the answer", () => 
 
 test("never offers two distractors that share a meaning", () => {
   const spring = w("spring", "n. 春天");
-  const car = w("car", "n. 小汽车；轿车");
-  const automobile = w("automobile", "n. 轿车"); // shares 轿车 with car, different full gloss
-  const book = w("book", "n. 书本");
+  const car = w("car", "n. 小汽車；轎車");
+  const automobile = w("automobile", "n. 轎車"); // shares 轎車 with car, different full gloss
+  const book = w("book", "n. 書本");
   const atlas = atlasOf([spring, car, automobile, book]);
   const options = distractors(atlas, spring, "meaning", 1);
-  assert.ok(!(options.includes(car.id) && options.includes(automobile.id)), "car and automobile share 轿车; only one may appear");
+  assert.ok(!(options.includes(car.id) && options.includes(automobile.id)), "car and automobile share 轎車; only one may appear");
 });
 
 test("buildSession with newOnly skips due reviews and schedules only fresh words", () => {
-  const reviewed = w("apple", "n. 苹果");
+  const reviewed = w("apple", "n. 蘋果");
   const fresh1 = w("banana", "n. 香蕉");
-  const fresh2 = w("cherry", "n. 樱桃");
+  const fresh2 = w("cherry", "n. 櫻桃");
   const fresh3 = w("grape", "n. 葡萄");
   const atlas = atlasOf([reviewed, fresh1, fresh2, fresh3]);
   const p: Progress = {
@@ -81,7 +81,7 @@ test("buildSession with newOnly skips due reviews and schedules only fresh words
 });
 
 test("todayPlan respects explicit now timestamp for newly due cards", () => {
-  const word = w("orbit", "n. 轨道");
+  const word = w("orbit", "n. 軌道");
   const atlas = atlasOf([word]);
   const t0 = 1_700_000_000_000;
   const p: Progress = {
@@ -94,7 +94,7 @@ test("todayPlan respects explicit now timestamp for newly due cards", () => {
 
 test("applySpellSetting rewrites remaining spell steps, preserves retry, and keeps non-spell steps", () => {
   const a = w("amber", "n. 琥珀", 1);
-  const b = w("beacon", "n. 灯塔");
+  const b = w("beacon", "n. 燈塔");
   const c = w("cedar", "n. 雪松");
   const d = w("delta", "n. 三角洲");
   const atlas = atlasOf([a, b, c, d]);
@@ -131,8 +131,8 @@ test("applySpellSetting rewrites remaining spell steps, preserves retry, and kee
 });
 
 test("applySpellSetting skips active pending spell step and handles missing word IDs gracefully", () => {
-  const a = w("echo", "n. 回声");
-  const b = w("fjord", "n. 峡湾");
+  const a = w("echo", "n. 回聲");
+  const b = w("fjord", "n. 峽灣");
   const c = w("glacier", "n. 冰川");
   const atlas = atlasOf([a, b, c]);
   const sess: ActiveSession = {
@@ -167,9 +167,9 @@ test("applySpellSetting skips active pending spell step and handles missing word
 
 test("sanitizeSession drops removed word IDs, adjusts index/pending, and returns null when empty", () => {
   const a = w("harbor", "n. 港口");
-  const b = w("island", "n. 岛屿");
-  const c = w("jungle", "n. 丛林");
-  const d = w("kelp", "n. 海带");
+  const b = w("island", "n. 島嶼");
+  const c = w("jungle", "n. 叢林");
+  const d = w("kelp", "n. 海帶");
   const atlas = atlasOf([a, b, c, d]);
 
   // Deleted step before index shifts index down and keeps pending
@@ -231,10 +231,10 @@ test("sanitizeSession drops removed word IDs, adjusts index/pending, and returns
 });
 
 test("manually marked known words are skipped by nextNew and dueIds, while FSRS mastered cards stay due", () => {
-  const knownNew = w("lantern", "n. 灯笼");
+  const knownNew = w("lantern", "n. 燈籠");
   const fresh = w("meadow", "n. 草地");
-  const knownDue = w("nebula", "n. 星云");
-  const masteredDue = w("orchard", "n. 果园");
+  const knownDue = w("nebula", "n. 星雲");
+  const masteredDue = w("orchard", "n. 果園");
   const atlas = atlasOf([knownNew, fresh, knownDue, masteredDue]);
   const now = 1_700_000_000_000;
 
@@ -257,10 +257,10 @@ test("manually marked known words are skipped by nextNew and dueIds, while FSRS 
 });
 
 test("answer records first-attempt grades into revlog, skips retries, and caps at 5000", () => {
-  const a = w("prism", "n. 棱镜");
+  const a = w("prism", "n. 稜鏡");
   const b = w("quartz", "n. 石英");
-  const c = w("ripple", "n. 涟漪");
-  const d = w("summit", "n. 顶峰");
+  const c = w("ripple", "n. 漣漪");
+  const d = w("summit", "n. 頂峰");
   const atlas = atlasOf([a, b, c, d]);
 
   const step1 = { id: a.id, kind: "meaning" as const, options: [a.id, b.id, c.id, d.id] };

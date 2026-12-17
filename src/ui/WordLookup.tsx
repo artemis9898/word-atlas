@@ -256,8 +256,8 @@ function WordLookupPopover({
           type="button"
           className="lookup-pop-close"
           onClick={onClose}
-          aria-label="关闭速查"
-          title="关闭"
+          aria-label="關閉速查"
+          title="關閉"
         >
           <X size={15} />
         </button>
@@ -281,7 +281,7 @@ function WordLookupPopover({
             openWord(refw.id);
           }}
         >
-          打开完整词卡 →
+          打開完整詞卡 →
         </button>
       </div>
     </div>

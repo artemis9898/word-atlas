@@ -20,11 +20,11 @@ import subprocess
 from common import FORGE, ROOT
 
 TOPICS = [
-    ("education", "教育"), ("work", "职场"), ("technology", "科技"), ("science", "科学"),
-    ("environment", "环境"), ("health", "健康"), ("society", "社会"), ("government", "政法"),
-    ("economy", "经济"), ("media", "媒体"), ("arts", "艺术"), ("travel", "旅行"),
+    ("education", "教育"), ("work", "職場"), ("technology", "科技"), ("science", "科學"),
+    ("environment", "環境"), ("health", "健康"), ("society", "社會"), ("government", "政法"),
+    ("economy", "經濟"), ("media", "媒體"), ("arts", "藝術"), ("travel", "旅行"),
     ("city", "城市"), ("nature", "自然"), ("daily", "生活"), ("emotion", "情感"),
-    ("thinking", "思维"), ("sport", "运动"), ("history", "历史"),
+    ("thinking", "思維"), ("sport", "運動"), ("history", "歷史"),
 ]
 TOPIC_INDEX = {k: i for i, (k, _) in enumerate(TOPICS)}
 CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -132,7 +132,7 @@ def main():
         c["m"] = m
         s0 = c["senses"][0]
         zh = f'{s0["pos"]} {s0["zh"]}'.strip()
-        # Senses after the first ride along so search can reach 缠绕 and 蜿蜒 on
+        # Senses after the first ride along so search can reach 纏繞 and 蜿蜒 on
         # the `wind` row, not just its first meaning. `|` never appears in a gloss.
         more = "|".join(f'{s["pos"]} {s["zh"]}'.strip() for s in c["senses"][1:])
         index.append([c["id"], c["w"], zh, c["uk"] or c["us"], CEFR.index(c["cefr"]), TOPIC_INDEX[c["topic"]], m, more])

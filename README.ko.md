@@ -4,17 +4,17 @@
 
 <a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="Ciguang Word Atlas — 일러스트로 외우는 아이엘츠 영단어" width="100%"></a>
 
-# Ciguang · Word Atlas (词光)
+# Ciguang · Word Atlas (詞光)
 
 **단어를 장면으로 기억하고, 밤하늘의 별로 밝히세요.**
 
 7,298개 IELTS 핵심 영단어 · 전용 일러스트 · 영국·미국 발음 예문 · FSRS 간격 반복
 
-[**웹 버전 무료 체험 ↗**](https://0xlei.tech/words/)　 /　 [48초 소개 영상](docs/assets/launch.mp4)　 /　 [데이터셋](data/)　 /　 [简体中文](README.md)　 /　 [繁體中文](README.zh-TW.md)　 /　 [English](README.en.md)　 /　 [日本語](README.ja.md)
+[**웹 버전 무료 체험 ↗**](https://0xlei.tech/words/)　 /　 [48초 소개 영상](docs/assets/launch.mp4)　 /　 [데이터셋](data/)　 /　 [繁體中文](README.md)　 /　 [繁體中文 (요약)](README.zh-TW.md)　 /　 [English](README.en.md)　 /　 [日本語](README.ja.md)
 
 <br>
 
-**네이티브 iOS 앱 'Ciguang (词光)' App Store 출시 (한국어 지원)**<br>
+**네이티브 iOS 앱 'Ciguang (詞光)' App Store 출시 (한국어 지원)**<br>
 Metal 3D 단어 별자리 지도 · 7,298개 전용 일러스트 · 14,596개 영·미 발음 예문 · FSRS 망각곡선 · AI IELTS 스피킹·라이팅 첨삭<br>
 [**App Store에서 무료 다운로드**](https://apps.apple.com/kr/app/id6827459612) · [**공식 3일 Pro 무료 체험 코드 `WORDATLAS3` 받기**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)　/　[**한국어 공식 안내 페이지**](https://api.billswise.cn/app/ko/)　/　[IELTS 7.0 암기 가이드](https://api.billswise.cn/app/ko/ielts-words/)　/　[Anki 비교](https://api.billswise.cn/app/ko/anki-alternative/)　/　[IELTS 스피킹·라이팅](https://api.billswise.cn/app/ko/ielts-speaking/)
 

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Word Atlas (词光): Open Illustrated IELTS Vocabulary Atlas & Dataset"
+title: "Word Atlas (詞光): Open Illustrated IELTS Vocabulary Atlas & Dataset"
 message: >-
   If you use the Word Atlas codebase or CC BY 4.0 vocabulary dataset
   (definitions, examples, illustrations, and audio recordings) in research,
@@ -11,7 +11,7 @@ authors:
 repository-code: "https://github.com/designfuchen/word-atlas"
 url: "https://0xlei.tech/words/"
 abstract: >-
-  Word Atlas (词光) is an open, local-first IELTS vocabulary learning web
+  Word Atlas (詞光) is an open, local-first IELTS vocabulary learning web
   application and multimodal dataset containing 7,298 English entries across
   CEFR A1-C2 and 19 topics, with bilingual definitions, 14,596 original
   examples, 7,298 WebP illustrations, 22,905 UK/US and sentence audio

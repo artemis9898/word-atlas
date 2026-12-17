@@ -2,7 +2,7 @@
  * Search the atlas by English spelling or Chinese gloss.
  *
  * The index row only has room for the headword's first meaning, so a Chinese
- * query for 缠绕 used to miss `wind` (n. 风 / v. 缠绕 / v. 蜿蜒). Every row now
+ * query for 纏繞 used to miss `wind` (n. 風 / v. 纏繞 / v. 蜿蜒). Every row now
  * carries its remaining senses in `WordRef.more`; the matcher below looks at
  * all of them and prefers the earliest, tightest gloss that fits.
  */
@@ -19,7 +19,7 @@ export function sensesOf(w: WordRef): string[] {
   return list.filter(Boolean);
 }
 
-/** `n. 风` → `风`, so an exact meaning still counts as exact. */
+/** `n. 風` → `風`, so an exact meaning still counts as exact. */
 const bare = (sense: string) => sense.replace(/^[a-z]+\.\s*/i, "");
 
 /**
@@ -27,7 +27,7 @@ const bare = (sense: string) => sense.replace(/^[a-z]+\.\s*/i, "");
  *
  * Scoring favours, in order: an exact gloss, a gloss that starts with the
  * query, an early match inside a gloss; then earlier senses and shorter
- * glosses, so `风` puts `wind` above a word that merely mentions 风 in a long
+ * glosses, so `風` puts `wind` above a word that merely mentions 風 in a long
  * third sense.
  */
 export function matchSense(w: WordRef, q: string): { sense: string; score: number } | null {

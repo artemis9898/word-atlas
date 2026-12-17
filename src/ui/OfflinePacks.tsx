@@ -151,7 +151,7 @@ export function OfflinePacks() {
     }
 
     if (!tasks.length) {
-      toast(`${group.level} 当前没有可缓存的离线资源。`, "warn");
+      toast(`${group.level} 當前沒有可快取的離線資源。`, "warn");
       return;
     }
 
@@ -230,12 +230,12 @@ export function OfflinePacks() {
     await refreshStorage();
 
     if (signal.aborted) {
-      toast(`已取消 ${group.level} 离线包缓存`);
+      toast(`已取消 ${group.level} 離線包快取`);
       return;
     }
 
     if (succeeded === 0) {
-      toast(`${group.level} 离线包缓存失败，请检查网络连接。`, "warn");
+      toast(`${group.level} 離線包快取失敗，請檢查網路連接。`, "warn");
       return;
     }
 
@@ -250,18 +250,18 @@ export function OfflinePacks() {
       setPacks(next);
       toast(
         failed === 0
-          ? `${group.level} 离线包已缓存（${accentLabel}，${succeeded} 项）`
-          : `${group.level} 离线包缓存完成（${succeeded}/${total} 项可用）`,
+          ? `${group.level} 離線包已快取（${accentLabel}，${succeeded} 項）`
+          : `${group.level} 離線包快取完成（${succeeded}/${total} 項可用）`,
         "ok",
       );
     } else {
-      toast(`${group.level} 部分资源未获取到（已缓存 ${succeeded}/${total} 项）`, "warn");
+      toast(`${group.level} 部分資源未取得到（已快取 ${succeeded}/${total} 項）`, "warn");
     }
   };
 
   const clearMediaCache = async () => {
     if (active || clearing) return;
-    if (!confirm("确定清理全部离线媒体缓存（发音音频与插图）？不会影响学习进度和备份。")) return;
+    if (!confirm("確定清理全部離線媒體快取（發音音訊與插圖）？不會影響學習進度和備份。")) return;
     setClearing(true);
     try {
       if ("caches" in window) {
@@ -276,9 +276,9 @@ export function OfflinePacks() {
       writePacks(next);
       setPacks(next);
       await refreshStorage();
-      toast("已清理离线媒体缓存", "ok");
+      toast("已清理離線媒體快取", "ok");
     } catch {
-      toast("清理离线媒体缓存失败，请稍后重试。", "warn");
+      toast("清理離線媒體快取失敗，請稍後重試。", "warn");
     } finally {
       if (mountedRef.current) setClearing(false);
     }
@@ -289,14 +289,14 @@ export function OfflinePacks() {
   return (
     <div className="offline-packs">
       <div className="offline-head">
-        <h4 className="eyebrow">CEFR 离线词包</h4>
-        <span className="offline-storage" title="浏览器本地离线存储估算">
+        <h4 className="eyebrow">CEFR 離線詞包</h4>
+        <span className="offline-storage" title="瀏覽器本機離線儲存估算">
           <HardDrive size={14} aria-hidden="true" />
-          {storage ? `已用 ${formatSize(storage.usage)} / 可用 ${formatSize(storage.quota)}` : "浏览器未提供容量估算"}
+          {storage ? `已用 ${formatSize(storage.usage)} / 可用 ${formatSize(storage.quota)}` : "瀏覽器未提供容量估算"}
         </span>
       </div>
       <p className="muted">
-        按难度预先缓存词条数据与当前发音（{accentLabel}），断网或在飞行模式下也能正常学习和听音。
+        按難度預先快取詞條資料與當前發音（{accentLabel}），斷網或在飛行模式下也能正常學習和聽音。
       </p>
 
       <div className="offline-grid">
@@ -314,12 +314,12 @@ export function OfflinePacks() {
                 {record && (
                   <span className="offline-badge">
                     <CheckCircle2 size={12} aria-hidden="true" />
-                    已缓存 · {record.accent === "uk" ? "英" : "美"}
+                    已快取 · {record.accent === "uk" ? "英" : "美"}
                   </span>
                 )}
               </div>
               <p className="offline-meta">
-                {g.words.length.toLocaleString()} 词 · 约 {g.approxMb < 1 ? "< 1" : g.approxMb.toFixed(1)} MB
+                {g.words.length.toLocaleString()} 詞 · 約 {g.approxMb < 1 ? "< 1" : g.approxMb.toFixed(1)} MB
               </p>
 
               {isBusy && active ? (
@@ -330,13 +330,13 @@ export function OfflinePacks() {
                     aria-valuemin={0}
                     aria-valuemax={active.total}
                     aria-valuenow={active.done}
-                    aria-label={`${g.level} 离线包缓存进度`}
+                    aria-label={`${g.level} 離線包快取進度`}
                   >
                     <span style={{ width: `${pct}%` }} />
                   </div>
                   <div className="offline-progress-row">
                     <span>
-                      已缓存 {active.done} / {active.total}
+                      已快取 {active.done} / {active.total}
                     </span>
                     <button type="button" className="btn btn-ghost offline-cancel-btn" onClick={cancelDownload}>
                       <X size={13} aria-hidden="true" /> 取消
@@ -351,7 +351,7 @@ export function OfflinePacks() {
                   onClick={() => void downloadLevel(g)}
                 >
                   <CloudDownload size={15} aria-hidden="true" />
-                  {sameAccentCached ? "重新校验离线包" : record ? `缓存${accentLabel}离线包` : "缓存离线包"}
+                  {sameAccentCached ? "重新驗證離線包" : record ? `快取${accentLabel}離線包` : "快取離線包"}
                 </button>
               )}
             </div>
@@ -360,14 +360,14 @@ export function OfflinePacks() {
       </div>
 
       <div className="offline-foot">
-        <p className="muted">若设备空间紧张，可随时清理音频与插图缓存。</p>
+        <p className="muted">若裝置空間緊張，可隨時清理音訊與插圖快取。</p>
         <button
           type="button"
           className="btn btn-ghost btn-danger"
           disabled={Boolean(active) || clearing}
           onClick={() => void clearMediaCache()}
         >
-          <Trash2 size={15} aria-hidden="true" /> 清理离线媒体缓存
+          <Trash2 size={15} aria-hidden="true" /> 清理離線媒體快取
         </button>
       </div>
     </div>

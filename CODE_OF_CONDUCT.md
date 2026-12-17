@@ -1,6 +1,6 @@
-# Contributor Covenant Code of Conduct / 社区行为准则
+# Contributor Covenant Code of Conduct / 社區行為準則
 
-> 本项目采用 [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)。我们欢迎来自不同背景的学习者与开发者共同维护词光（Word Atlas），保持友善、尊重与包容的交流氛围。
+> 本項目採用 [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)。我們歡迎來自不同背景的學習者與開發者共同維護詞光（Word Atlas），保持友善、尊重與包容的交流氛圍。
 
 ## Our Pledge
 

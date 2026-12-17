@@ -32,7 +32,7 @@ export function exportAnkiCsv(atlas: Atlas, progress: Progress): AnkiExport {
     const topicPair = atlas.topics[ref.topic];
     const topicKey = topicPair?.[0] ?? "";
     const topicName = topicPair?.[1] ?? "";
-    const status = card ? (mastered ? "已掌握" : "学习中") : "收藏";
+    const status = card ? (mastered ? "已掌握" : "學習中") : "收藏";
     const tags = [
       "word-atlas",
       cefr,

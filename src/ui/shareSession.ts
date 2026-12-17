@@ -6,9 +6,9 @@ import { toast } from "./Toast";
 import { shareOrDownloadPng } from "./share";
 
 const SERIF =
-  '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
+  '"Fraunces Variable", "Songti TC", "Noto Serif TC", "Songti SC", "Noto Serif SC", Georgia, serif';
 const SANS =
-  '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+  '-apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 /** Distinct words studied this session. The card shows at most 9 thumbnails but reports them all. */
 export const sessionWordCount = (s: ActiveSession) =>
@@ -74,14 +74,14 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     ctx.fillStyle = "#8A8C96";
     ctx.font = `500 28px ${SANS}`;
     ctx.fillText(
-      `${d.getMonth() + 1}月${d.getDate()}日 · 今天点亮了 ${total} 颗星`,
+      `${d.getMonth() + 1}月${d.getDate()}日 · 今天點亮了 ${total} 顆星`,
       pad,
       top - 24,
     );
     ctx.fillStyle = "#1E2640";
     ctx.font = `600 64px ${SERIF}`;
     ctx.fillText(
-      `学了 ${total} 个词，首次正确 ${st.accuracy}%`,
+      `學了 ${total} 個詞，首次正確 ${st.accuracy}%`,
       pad,
       top + 52,
       W - pad * 2,
@@ -92,7 +92,7 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     ctx.font = `400 30px ${SANS}`;
     ctx.fillStyle = "#5A6075";
     ctx.fillText(
-      `新词 ${s.newIds.length} · 复习 ${s.reviewIds.length} · 需要再见面 ${wrong}`,
+      `新詞 ${s.newIds.length} · 複習 ${s.reviewIds.length} · 需要再見面 ${wrong}`,
       pad,
       top + 112,
     );
@@ -100,10 +100,10 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     ctx.fillRect(pad, H - 116, W - pad * 2, 2);
     ctx.fillStyle = "#1E2640";
     ctx.font = `600 34px ${SERIF}`;
-    ctx.fillText("词光 · Word Atlas", pad, H - 58);
+    ctx.fillText("詞光 · Word Atlas", pad, H - 58);
     ctx.font = `400 26px ${SANS}`;
     ctx.fillStyle = "#8A8C96";
-    const tag = "一词一画，点亮雅思";
+    const tag = "一詞一畫，點亮雅思";
     ctx.fillText(tag, W - pad - ctx.measureText(tag).width, H - 60);
     const blob = await new Promise<Blob | null>((r) =>
       c.toBlob(r, "image/png"),
@@ -112,9 +112,9 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     await shareOrDownloadPng(
       blob,
       `word-atlas-${d.toISOString().slice(0, 10)}.png`,
-      "成绩卡已保存",
+      "成績卡已儲存",
     );
   } catch {
-    toast("成绩卡生成失败", "warn");
+    toast("成績卡生成失敗", "warn");
   }
 }

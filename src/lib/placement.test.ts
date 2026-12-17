@@ -23,8 +23,8 @@ function makeAtlas(words: WordRef[]): Atlas {
     topics: [
       ["nature", "自然"],
       ["city", "城市"],
-      ["science", "科学"],
-      ["arts", "艺术"],
+      ["science", "科學"],
+      ["arts", "藝術"],
     ],
     cefr: [...CEFR_CODES],
     words,
@@ -48,7 +48,7 @@ function makeRichAtlas(): Atlas {
       words.push({
         id: `c${cefr}_clean_${i}`,
         word: `${["apple", "river", "orbit", "prism", "lucid", "zephyr"][cefr]}${String.fromCharCode(97 + i)}`,
-        zh: `n. 测试词${cefr}_${i}`,
+        zh: `n. 測試詞${cefr}_${i}`,
         ipa: `/test${i}/`,
         cefr,
         topic: i % 4,
@@ -70,7 +70,7 @@ function makeRichAtlas(): Atlas {
     words.push({
       id: `c${cefr}_noimg`,
       word: "plainword",
-      zh: "n. 无图词",
+      zh: "n. 無圖詞",
       ipa: "/pleɪn/",
       cefr,
       topic: 1,
@@ -131,8 +131,8 @@ test("pickPlacementWords deterministically selects 18 words ordered A1 -> C2 acr
 
 test("pickPlacementWords gracefully handles sparse atlases without duplicating words", () => {
   const sparse = makeAtlas([
-    { id: "a1_1", word: "sun", zh: "n. 太阳", ipa: "/sʌn/", cefr: 0, topic: 0, media: 0, order: 0 },
-    { id: "c2_1", word: "arcane", zh: "adj. 晦涩的", ipa: "/ɑːˈkeɪn/", cefr: 5, topic: 0, media: MEDIA.img, order: 1 },
+    { id: "a1_1", word: "sun", zh: "n. 太陽", ipa: "/sʌn/", cefr: 0, topic: 0, media: 0, order: 0 },
+    { id: "c2_1", word: "arcane", zh: "adj. 晦澀的", ipa: "/ɑːˈkeɪn/", cefr: 5, topic: 0, media: MEDIA.img, order: 1 },
   ]);
   const picked = pickPlacementWords(sparse, 7);
   assert.deepEqual(

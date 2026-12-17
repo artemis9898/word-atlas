@@ -52,21 +52,21 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
   };
   const downloadAnki = () => {
     const { csv, count } = exportAnkiCsv(atlas, progress);
-    if (!count) return toast("还没有已学或收藏的词，先去学几个吧。", "warn");
+    if (!count) return toast("還沒有已學或收藏的詞，先去學幾個吧。", "warn");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `word-atlas-anki-${dayKey()}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast(`已导出 ${count} 个词（Anki CSV）`, "ok");
+    toast(`已匯出 ${count} 個詞（Anki CSV）`, "ok");
   };
   const restore = async (f: File) => {
-    if (f.size > 30 * 1024 * 1024) return toast("文件太大，不像是学习备份。", "warn");
+    if (f.size > 30 * 1024 * 1024) return toast("檔案太大，不像是學習備份。", "warn");
     const existing = Object.keys(store.get().progress.cards).length;
-    if (existing && !confirm(`导入备份会覆盖当前 ${existing} 个词的学习记录，确定继续？`)) return;
+    if (existing && !confirm(`匯入備份會覆蓋當前 ${existing} 個詞的學習記錄，確定繼續？`)) return;
     const r = importBackup(await f.text());
-    toast(r.ok ? `已恢复 ${r.cards} 个词的记忆` : r.error, r.ok ? "ok" : "warn");
+    toast(r.ok ? `已恢復 ${r.cards} 個詞的記憶` : r.error, r.ok ? "ok" : "warn");
   };
   const maxF = Math.max(1, ...stats.forecast);
 
@@ -79,32 +79,32 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
 
       <dl className="stat-strip">
         <div>
-          <dt>连续学习</dt>
+          <dt>連續學習</dt>
           <dd>
             {streakOf(progress.days)}
             <small>天</small>
           </dd>
         </div>
         <div>
-          <dt>已点亮</dt>
+          <dt>已點亮</dt>
           <dd>{stats.learned.toLocaleString()}</dd>
         </div>
         <div>
-          <dt>长期记住</dt>
+          <dt>長期記住</dt>
           <dd>{stats.mastered.toLocaleString()}</dd>
         </div>
         <div>
-          <dt>首次正确率</dt>
+          <dt>首次正確率</dt>
           <dd>
             {stats.accuracy}
             <small>%</small>
           </dd>
         </div>
         <div>
-          <dt>学习时长</dt>
+          <dt>學習時長</dt>
           <dd>
             {stats.minutes}
-            <small>分钟</small>
+            <small>分鐘</small>
           </dd>
         </div>
       </dl>
@@ -115,7 +115,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
 
       <div className="me-grid">
         <section className="panel">
-          <h3 className="eyebrow">未来 7 天的复习量</h3>
+          <h3 className="eyebrow">未來 7 天的複習量</h3>
           <ol className="forecast">
             {stats.forecast.map((n, i) => (
               <li key={i}>
@@ -128,8 +128,8 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
         </section>
 
         <section className="panel settings">
-          <h3 className="eyebrow">学习设置</h3>
-          <Field label="每日新词" hint="复习不设上限，算法只安排快要遗忘的词。">
+          <h3 className="eyebrow">學習設定</h3>
+          <Field label="每日新詞" hint="複習不設上限，算法只安排快要遺忘的詞。">
             <div className="daily-new-control">
               <div className="segmented">
                 {[5, 10, 15, 20, 30, 50].map((n) => (
@@ -139,13 +139,13 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
                 ))}
               </div>
               <label className="daily-new-custom">
-                <span>自定义</span>
+                <span>自訂</span>
                 <input
                   type="number"
                   min={1}
                   max={100}
                   inputMode="numeric"
-                  aria-label="自定义每日新词数"
+                  aria-label="自訂每日新詞數"
                   value={customDaily}
                   onChange={(e) => {
                     const raw = e.target.value;
@@ -167,7 +167,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
               </label>
             </div>
           </Field>
-          <Field label="从哪个难度开始" hint="跳过已经熟悉的低级别词。">
+          <Field label="從哪個難度開始" hint="跳過已經熟悉的低級別詞。">
             <div className="segmented">
               {atlas.cefr.map((l, i) => (
                 <button key={l} className={settings.startLevel === i ? "is-on" : ""} onClick={() => set({ startLevel: i })}>
@@ -176,7 +176,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
               ))}
             </div>
           </Field>
-          <Field label="目标记忆率" hint="越高复习越频繁。90% 是大多数人的甜点。">
+          <Field label="目標記憶率" hint="越高複習越頻繁。90% 是大多數人的甜點。">
             <div className="segmented">
               {[0.85, 0.9, 0.95].map((n) => (
                 <button key={n} className={settings.retention === n ? "is-on" : ""} onClick={() => set({ retention: n })}>
@@ -185,7 +185,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
               ))}
             </div>
           </Field>
-          <Field label="发音">
+          <Field label="發音">
             <div className="segmented">
               <button className={settings.accent === "uk" ? "is-on" : ""} onClick={() => set({ accent: "uk" })}>
                 英式
@@ -195,12 +195,12 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
               </button>
             </div>
           </Field>
-          <Field label="外观">
+          <Field label="外觀">
             <div className="segmented">
               {(
                 [
-                  ["system", "跟随系统"],
-                  ["light", "浅色"],
+                  ["system", "跟隨系統"],
+                  ["light", "淺色"],
                   ["dark", "深色"],
                 ] as const
               ).map(([k, l]) => (
@@ -210,11 +210,11 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
               ))}
             </div>
           </Field>
-          <Toggle label="自动播放发音" on={settings.autoplay} set={(v) => set({ autoplay: v })} />
-          <Toggle label="界面音效" on={settings.sfx} set={(v) => set({ sfx: v })} />
-          <Toggle label="开屏动画（每天一次）" on={settings.splash} set={(v) => set({ splash: v })} />
+          <Toggle label="自動播放發音" on={settings.autoplay} set={(v) => set({ autoplay: v })} />
+          <Toggle label="介面音效" on={settings.sfx} set={(v) => set({ sfx: v })} />
+          <Toggle label="開屏動畫（每天一次）" on={settings.splash} set={(v) => set({ splash: v })} />
           <Toggle
-            label="复习时加入拼写题"
+            label="複習時加入拼寫題"
             on={settings.spell}
             set={(v) => {
               set({ spell: v });
@@ -225,10 +225,10 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
             }}
           />
           {privateAvailable && (
-            <Field label="词库" hint="私人词库只在本机开发服务器中可用，不会被打包发布。">
+            <Field label="詞庫" hint="私人詞庫只在本機開發伺服器中可用，不會被打包發佈。">
               <div className="segmented">
                 <button className={settings.dataset === "open" ? "is-on" : ""} onClick={() => set({ dataset: "open" })}>
-                  开放图鉴
+                  開放圖鑑
                 </button>
                 <button className={settings.dataset === "private" ? "is-on" : ""} onClick={() => set({ dataset: "private" })}>
                   私人 8000
@@ -239,49 +239,49 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
         </section>
 
         <section className="panel">
-          <h3 className="eyebrow">数据与离线</h3>
-          <p className="muted">进度只存在这台设备的浏览器里：没有账号，没有服务器。换设备时，导出备份再导入即可。</p>
-          {saveError && <p className="warn-text">浏览器拒绝保存（可能是隐私模式或空间已满）。请尽快导出备份。</p>}
+          <h3 className="eyebrow">資料與離線</h3>
+          <p className="muted">進度只存在這臺裝置的瀏覽器裡：沒有帳號，沒有伺服器。換裝置時，匯出備份再匯入即可。</p>
+          {saveError && <p className="warn-text">瀏覽器拒絕儲存（可能是無痕模式或空間已滿）。請儘快匯出備份。</p>}
           <div className="data-actions">
             <button className="btn btn-ghost" onClick={download}>
-              <Download size={18} /> 导出备份
+              <Download size={18} /> 匯出備份
             </button>
             <button className="btn btn-ghost" onClick={downloadAnki}>
-              <FileSpreadsheet size={18} /> 导出 Anki CSV
+              <FileSpreadsheet size={18} /> 匯出 Anki CSV
             </button>
             <button className="btn btn-ghost" onClick={() => file.current?.click()}>
-              <Upload size={18} /> 导入备份
+              <Upload size={18} /> 匯入備份
             </button>
             <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && restore(e.target.files[0]).finally(() => (e.target.value = ""))} />
             <button
               className="btn btn-ghost btn-danger"
               onClick={() => {
-                if (confirm("确定清空这个词库的全部学习记录？此操作无法撤销，建议先导出备份。")) {
+                if (confirm("確定清空這個詞庫的全部學習記錄？此操作無法撤銷，建議先匯出備份。")) {
                   resetProgress();
-                  toast("学习记录已清空");
+                  toast("學習記錄已清空");
                 }
               }}
             >
-              <RotateCcw size={18} /> 清空记录
+              <RotateCcw size={18} /> 清空記錄
             </button>
           </div>
           {(progress.known?.length ?? 0) > 0 && (
             <div className="known-row">
               <span>
-                手动标熟：<b>{progress.known!.length}</b> 词
+                手動標熟：<b>{progress.known!.length}</b> 詞
               </span>
               <button
                 type="button"
                 className="btn btn-ghost known-row-btn"
                 onClick={() => {
                   const count = progress.known?.length ?? 0;
-                  if (confirm(`确定将这 ${count} 个手动标熟的词全部恢复为待学？`)) {
+                  if (confirm(`確定將這 ${count} 個手動標熟的詞全部恢復為待學？`)) {
                     clearKnown();
-                    toast("已全部恢复为待学", "ok");
+                    toast("已全部恢復為待學", "ok");
                   }
                 }}
               >
-                全部恢复待学
+                全部恢復待學
               </button>
             </div>
           )}

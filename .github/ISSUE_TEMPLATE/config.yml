@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 社区讨论与使用问答 / GitHub Discussions
+  - name: 💬 社區討論與使用問答 / GitHub Discussions
     url: https://github.com/designfuchen/word-atlas/discussions
-    about: 学习交流、部署提问、衍生项目展示与开放式建议 / Questions, self-hosting help, community forks & ideas.
-  - name: 📱 iOS App Store 版反馈 / iOS App Feedback
+    about: 學習交流、部署提問、衍生專案展示與開放式建議 / Questions, self-hosting help, community forks & ideas.
+  - name: 📱 iOS App Store 版回饋 / iOS App Feedback
     url: https://github.com/designfuchen/word-atlas/discussions/categories/q-a
-    about: App Store 版「词光」独立维护；相关反馈与建议请前往 Discussions 交流 / The iOS App Store edition evolves separately; please share feedback in Discussions.
-  - name: 🔒 安全漏洞私密报告 / Security Advisory
+    about: App Store 版「詞光」獨立維護；相關回饋與建議請前往 Discussions 交流 / The iOS App Store edition evolves separately; please share feedback in Discussions.
+  - name: 🔒 安全漏洞私密報告 / Security Advisory
     url: https://github.com/designfuchen/word-atlas/security/advisories/new
-    about: 请勿公开披露安全问题，使用 GitHub 私密漏洞报告联系维护者 / Report security issues privately instead of opening a public issue.
+    about: 請勿公開披露安全問題，使用 GitHub 私密漏洞報告聯繫維護者 / Report security issues privately instead of opening a public issue.

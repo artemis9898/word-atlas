@@ -447,11 +447,11 @@ export function importBackup(text: string): { ok: true; cards: number } | { ok: 
     return { ok: false, error: "文件不是有效的 JSON。" };
   }
   if (!isObj(data) || data.app !== "word-atlas" || data.version !== 2 || !isObj(data.progress))
-    return { ok: false, error: "这不是词光的学习备份。" };
+    return { ok: false, error: "這不是詞光的學習備份。" };
   const id = state.progress.datasetId;
-  if (data.progress.datasetId !== id) return { ok: false, error: "备份来自另一个词库，请先切换到对应词库。" };
+  if (data.progress.datasetId !== id) return { ok: false, error: "備份來自另一個詞庫，請先切換到對應詞庫。" };
   // Reject an unsupported inner version instead of letting sanitizeProgress empty it and overwrite real cards.
-  if (data.progress.version !== 2) return { ok: false, error: "备份的数据版本不受支持，未做改动。" };
+  if (data.progress.version !== 2) return { ok: false, error: "備份的資料版本不受支援，未做改動。" };
   const progress = sanitizeProgress({ ...data.progress, session: null }, id);
   state = { ...state, progress, settings: { ...sanitizeSettings(data.settings), onboarded: true } };
   emit();

@@ -18,7 +18,7 @@ import { toast } from "./Toast";
 import { openWord } from "../lib/router";
 import { InteractiveSentence } from "./WordLookup";
 
-const DEFAULT_TITLE = "词光 Word Atlas · 一词一画，点亮雅思";
+const DEFAULT_TITLE = "詞光 Word Atlas · 一詞一畫，點亮雅思";
 
 export function Highlight({ text, word }: { text: string; word: string }) {
   const parts = splitHighlight(text, word);
@@ -92,8 +92,8 @@ export function EntryView({
   useEffect(() => {
     if (mode !== "detail" || typeof document === "undefined") return;
     document.title = firstZh
-      ? `${entry.w} (${firstZh}) · 词光 Word Atlas`
-      : `${entry.w} · 词光 Word Atlas`;
+      ? `${entry.w} (${firstZh}) · 詞光 Word Atlas`
+      : `${entry.w} · 詞光 Word Atlas`;
     return () => {
       document.title = DEFAULT_TITLE;
     };
@@ -118,11 +118,11 @@ export function EntryView({
   const synLinks = entry.syn.map(lookupRelation);
   const antLinks = entry.ant.map(lookupRelation);
   const status = known
-    ? "已标熟"
+    ? "已標熟"
     : card
       ? isMastered(card)
         ? "已掌握"
-        : "学习中"
+        : "學習中"
       : null;
 
   const handleToggleKnown = () => {
@@ -130,8 +130,8 @@ export function EntryView({
     toggleKnown(entry.id);
     toast(
       next
-        ? `已标熟「${entry.w}」，后续学习将跳过`
-        : `已取消「${entry.w}」标熟`,
+        ? `已標熟「${entry.w}」，後續學習將跳過`
+        : `已取消「${entry.w}」標熟`,
       next ? "ok" : "info",
     );
   };
@@ -144,7 +144,7 @@ export function EntryView({
           word={entry.w}
           topic={topicIdx}
           eager={eager}
-          alt={`${entry.w} 插画`}
+          alt={`${entry.w} 插畫`}
         />
       </div>
       <div className="entry-body">
@@ -157,7 +157,7 @@ export function EntryView({
             {status && (
               <span
                 className={`chip chip-status ${
-                  status === "已标熟"
+                  status === "已標熟"
                     ? "is-known"
                     : status === "已掌握"
                       ? "is-done"
@@ -175,8 +175,8 @@ export function EntryView({
                 className={`icon-btn known-btn ${known ? "is-on" : ""}`}
                 onClick={handleToggleKnown}
                 aria-pressed={known}
-                aria-label={known ? "取消标熟" : "标记为早就认识（跳过学习）"}
-                title={known ? "取消标熟" : "标记为早就认识（跳过学习）"}
+                aria-label={known ? "取消標熟" : "標記為早就認識（跳過學習）"}
+                title={known ? "取消標熟" : "標記為早就認識（跳過學習）"}
               >
                 <CheckCircle2 size={19} />
               </button>
@@ -236,7 +236,7 @@ export function EntryView({
                 <li key={i}>
                   {entry.ex.length > 1 && (
                     <span className={`ex-tag ${i ? "is-ielts" : ""}`}>
-                      {i ? "雅思语境" : "日常"}
+                      {i ? "雅思語境" : "日常"}
                     </span>
                   )}
                   <p className="ex-en" lang="en">
@@ -287,7 +287,7 @@ export function EntryView({
           <section className="block relations">
             {famLinks.length > 0 && (
               <div>
-                <h3 className="eyebrow">词族</h3>
+                <h3 className="eyebrow">詞族</h3>
                 <p>
                   {famLinks.map((f) =>
                     f.id && mode === "detail" ? (
@@ -308,7 +308,7 @@ export function EntryView({
             )}
             {synLinks.length > 0 && (
               <div>
-                <h3 className="eyebrow">近义</h3>
+                <h3 className="eyebrow">近義</h3>
                 <p>
                   {synLinks.map((s) =>
                     s.id && mode === "detail" ? (
@@ -329,7 +329,7 @@ export function EntryView({
             )}
             {antLinks.length > 0 && (
               <div>
-                <h3 className="eyebrow">反义</h3>
+                <h3 className="eyebrow">反義</h3>
                 <p>
                   {antLinks.map((a) =>
                     a.id && mode === "detail" ? (
@@ -363,9 +363,9 @@ export function EntryView({
         {mode === "detail" && card && (
           <p className="memory-note">
             {card.due <= Date.now()
-              ? "现在可以复习"
-              : `下次复习 ${formatInterval(card.due - Date.now())}后`}{" "}
-            · 记忆稳定度 {card.s < 1 ? "<1" : Math.round(card.s)} 天 · 已复习{" "}
+              ? "現在可以複習"
+              : `下次複習 ${formatInterval(card.due - Date.now())}後`}{" "}
+            · 記憶穩定度 {card.s < 1 ? "<1" : Math.round(card.s)} 天 · 已複習{" "}
             {card.reps} 次
           </p>
         )}

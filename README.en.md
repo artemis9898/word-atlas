@@ -1,15 +1,15 @@
 
 <div align="center">
 
-<a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="词光 · Word Atlas — an illustrated world of words" width="100%"></a>
+<a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="詞光 · Word Atlas — an illustrated world of words" width="100%"></a>
 
-# Word Atlas · 词光
+# Word Atlas · 詞光
 
 **See the word. Hear it. Make it yours.**
 
 7,298 IELTS words · Original illustrations · UK & US audio · Spaced repetition
 
-[**Try Word Atlas ↗**](https://0xlei.tech/words/)　 /　 [48-second film](docs/assets/launch.mp4)　 /　 [Get the dataset](data/)　 /　 [简体中文](README.md)　 /　 [繁體中文](README.zh-TW.md)　 /　 [日本語](README.ja.md)　 /　 [한국어](README.ko.md)
+[**Try Word Atlas ↗**](https://0xlei.tech/words/)　 /　 [48-second film](docs/assets/launch.mp4)　 /　 [Get the dataset](data/)　 /　 [繁體中文](README.md)　 /　 [繁體中文 (簡介)](README.zh-TW.md)　 /　 [日本語](README.ja.md)　 /　 [한국어](README.ko.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/designfuchen/word-atlas/check.yml?branch=main&label=CI&style=flat-square)](https://github.com/designfuchen/word-atlas/actions/workflows/check.yml)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-17283B?style=flat-square)](LICENSE)
@@ -26,8 +26,8 @@
 - [Quizlet & Magoosh IELTS Vocabulary Alternative (2026)](https://api.billswise.cn/app/en/quizlet-magoosh-alternative/)
 - [IELTS Band 7.5–8.0 for Canada Express Entry, Australia PR & UK Visa](https://api.billswise.cn/app/en/ielts-immigration-pr/)
 - [Australia PR (189/190/491) IELTS Band 8 Vocabulary Guide](https://api.billswise.cn/app/en/australia-ielts-pr/)
-- **Australia PTE Academic (79+ Superior English):** [PTE Academic Vocabulary & Collocations Guide](https://api.billswise.cn/app/en/pte-academic-vocabulary/) · [澳洲 PTE 7/8 炸中文专页](https://api.billswise.cn/app/au/pte/)
-- **Sydney & Melbourne Uni / PR Hub:** [澳洲八大与悉尼/墨尔本雅思专页](https://api.billswise.cn/app/au/sydney-melbourne-ielts/)
+- **Australia PTE Academic (79+ Superior English):** [PTE Academic Vocabulary & Collocations Guide](https://api.billswise.cn/app/en/pte-academic-vocabulary/) · [澳洲 PTE 7/8 炸中文專頁](https://api.billswise.cn/app/au/pte/)
+- **Sydney & Melbourne Uni / PR Hub:** [澳洲八大與悉尼/墨爾本雅思專頁](https://api.billswise.cn/app/au/sydney-melbourne-ielts/)
 - **Canada / UK / US High-Score Guides:** [Canada Express Entry CLB 9](https://api.billswise.cn/app/en/canada-express-entry-ielts/) · [UK Universities & UKVI IELTS](https://api.billswise.cn/app/en/uk-universities-ielts-oet/) · [US TOEFL / Grad School Vocab](https://api.billswise.cn/app/en/usa-toefl-gre-grad-vocab/)
 
 [![Follow @yangleiocx3](https://img.shields.io/badge/Follow_me-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
@@ -146,7 +146,7 @@ Community projects built with Word Atlas code or its open dataset:
 
 | Project | Description | Links |
 | :--- | :--- | :--- |
-| **英语星空 (English Starry Sky)** | Middle-school English vocabulary learning site (PEP curriculum) | [GitHub](https://github.com/wenchester8-droid/english-starry-sky) · [Live site ↗](https://gjenglish.com) |
+| **英語星空 (English Starry Sky)** | Middle-school English vocabulary learning site (PEP curriculum) | [GitHub](https://github.com/wenchester8-droid/english-starry-sky) · [Live site ↗](https://gjenglish.com) |
 | **Word Atlas Russian Edition** | Community-maintained adaptation for Russian-speaking learners | [GitHub](https://github.com/ivkiwi/word-atlas) |
 
 Built something on top of Word Atlas? Share it in [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions)!
@@ -164,7 +164,7 @@ Please include the **word ID, reproduction steps and expected result** when repo
 | Scope | License |
 | :--- | :--- |
 | Application code | [MIT](LICENSE) |
-| Vocabulary text, illustrations, audio recordings and UI SFX (`public/sfx/`) | [CC BY 4.0](CONTENT_LICENSE.md); credit “Word Atlas contributors（词光）” |
+| Vocabulary text, illustrations, audio recordings and UI SFX (`public/sfx/`) | [CC BY 4.0](CONTENT_LICENSE.md); credit “Word Atlas contributors（詞光）” |
 | Dependencies and fonts | Their respective licenses |
 
 For academic or curriculum citations, see [CITATION.cff](CITATION.cff).

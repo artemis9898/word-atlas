@@ -70,7 +70,7 @@ const SAMPLE_TRACKS: PlaylistTrack[] = [
     url: "/audio/w1.mp3",
     text: "library",
     title: "library",
-    artist: "图书馆 · A2",
+    artist: "圖書館 · A2",
     artwork: "/img/w1.webp",
   },
   {
@@ -78,7 +78,7 @@ const SAMPLE_TRACKS: PlaylistTrack[] = [
     url: "/audio/w2.mp3",
     text: "horizon",
     title: "horizon",
-    artist: "地平线 · B2",
+    artist: "地平線 · B2",
     artwork: "/img/w2.webp",
   },
   {
@@ -86,7 +86,7 @@ const SAMPLE_TRACKS: PlaylistTrack[] = [
     url: "/audio/w3.mp3",
     text: "lantern",
     title: "lantern",
-    artist: "灯笼 · B1",
+    artist: "燈籠 · B1",
     artwork: null,
   },
 ];
@@ -137,13 +137,13 @@ test("updateMediaSession updates metadata and handlers safely, tolerating unsupp
   try {
     const onNext = () => {};
     audioMod.updateMediaSession(
-      { title: "lantern", artist: "灯笼 · B1", artwork: "/img/lantern.webp" },
+      { title: "lantern", artist: "燈籠 · B1", artwork: "/img/lantern.webp" },
       { nexttrack: onNext, stop: () => {} },
     );
     const meta = fakeSession.metadata as FakeMediaMetadata;
     assert.equal(meta.init.title, "lantern");
-    assert.equal(meta.init.artist, "灯笼 · B1");
-    assert.equal(meta.init.album, "词光 · Word Atlas");
+    assert.equal(meta.init.artist, "燈籠 · B1");
+    assert.equal(meta.init.album, "詞光 · Word Atlas");
     assert.equal(meta.init.artwork?.[0]?.src, "/img/lantern.webp");
     assert.equal(bound.get("nexttrack"), onNext);
 

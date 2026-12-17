@@ -15,25 +15,25 @@ const ref = (id: string, word: string, zh: string, more?: string, order = 0): Wo
   order,
 });
 
-const wind = ref("wind", "wind", "n. 风", "v. 缠绕；卷绕|v. 蜿蜒；曲折延伸", 0);
-const breeze = ref("breeze", "breeze", "n. 微风", undefined, 1);
+const wind = ref("wind", "wind", "n. 風", "v. 纏繞；卷繞|v. 蜿蜒；曲折延伸", 0);
+const breeze = ref("breeze", "breeze", "n. 微風", undefined, 1);
 const wander = ref("wander", "wander", "v. 蜿蜒；漫步", undefined, 2);
 const atlas = { words: [wind, breeze, wander] } as unknown as Atlas;
 const ids = (q: string) => searchAtlas(atlas, q).map((w) => w.id);
 
 test("a later sense is still searchable", () => {
-  assert.deepEqual(ids("缠绕"), ["wind"]);
+  assert.deepEqual(ids("纏繞"), ["wind"]);
   assert.ok(ids("蜿蜒").includes("wind"));
 });
 
 test("the matched sense is the one reported back", () => {
-  assert.equal(matchSense(wind, "缠绕")?.sense, "v. 缠绕；卷绕");
+  assert.equal(matchSense(wind, "纏繞")?.sense, "v. 纏繞；卷繞");
   assert.equal(matchSense(wind, "蜿蜒")?.sense, "v. 蜿蜒；曲折延伸");
-  assert.equal(matchSense(breeze, "缠绕"), null);
+  assert.equal(matchSense(breeze, "纏繞"), null);
 });
 
 test("an exact meaning outranks a mention inside a longer gloss", () => {
-  assert.equal(ids("风")[0], "wind");
+  assert.equal(ids("風")[0], "wind");
 });
 
 test("the first sense still wins a tie", () => {
@@ -42,8 +42,8 @@ test("the first sense still wins a tie", () => {
 });
 
 test("single-sense rows are unaffected", () => {
-  assert.deepEqual(sensesOf(breeze), ["n. 微风"]);
-  assert.deepEqual(sensesOf(wind), ["n. 风", "v. 缠绕；卷绕", "v. 蜿蜒；曲折延伸"]);
+  assert.deepEqual(sensesOf(breeze), ["n. 微風"]);
+  assert.deepEqual(sensesOf(wind), ["n. 風", "v. 纏繞；卷繞", "v. 蜿蜒；曲折延伸"]);
 });
 
 test("English search keeps exact > prefix > infix", () => {
@@ -62,10 +62,10 @@ test("damerauLevenshtein treats adjacent transposition as one edit and enforces 
 });
 
 test("fuzzy fallback recovers common typos including omissions and transpositions", () => {
-  const environment = ref("environment", "environment", "n. 环境", undefined, 0);
-  const accommodate = ref("accommodate", "accommodate", "v. 容纳；适应", undefined, 1);
+  const environment = ref("environment", "environment", "n. 環境", undefined, 0);
+  const accommodate = ref("accommodate", "accommodate", "v. 容納；適應", undefined, 1);
   const receive = ref("receive", "receive", "v. 收到", undefined, 2);
-  const recipe = ref("recipe", "recipe", "n. 食谱", undefined, 3);
+  const recipe = ref("recipe", "recipe", "n. 食譜", undefined, 3);
   const typoAtlas = {
     words: [environment, accommodate, receive, recipe, wind],
   } as unknown as Atlas;
@@ -86,7 +86,7 @@ test("exact, prefix, and substring hits always outrank fuzzy matches without dup
   const form = ref("form", "form", "n. 形式", undefined, 0);
   const format = ref("format", "format", "n. 格式", undefined, 1);
   const inform = ref("inform", "inform", "v. 通知", undefined, 2);
-  const from = ref("from", "from", "prep. 从", undefined, 3);
+  const from = ref("from", "from", "prep. 從", undefined, 3);
   const firm = ref("firm", "firm", "n. 公司", undefined, 4);
   const rankAtlas = { words: [firm, from, inform, format, form] } as unknown as Atlas;
 

@@ -30,8 +30,8 @@
   --shadow-sm: 0 1px 2px rgba(30, 38, 64, 0.06), 0 2px 6px -2px rgba(30, 38, 64, 0.06);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px rgba(30, 38, 64, 0.05), 0 18px 40px -24px rgba(30, 38, 64, 0.28);
   --shadow-lg: 0 30px 80px -30px rgba(20, 26, 46, 0.45), 0 8px 24px -12px rgba(20, 26, 46, 0.2);
-  --serif: "Fraunces Variable", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", "Noto Sans SC", Roboto, sans-serif;
+  --serif: "Fraunces Variable", "Songti TC", "Noto Serif TC", "Source Han Serif TC", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", "Noto Sans SC", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --r-sm: 10px;
   --r: 16px;
@@ -598,7 +598,7 @@ code {
   gap: 8px;
 }
 .logo-text b {
-  font: 700 21px/1 "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  font: 700 21px/1 "Songti TC", "Noto Serif TC", "Source Han Serif TC", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
   letter-spacing: 0.06em;
 }
 .logo-text small {
@@ -3691,7 +3691,7 @@ a:hover .mark-needle,
   pointer-events: none;
 }
 .splash-tag {
-  font: 600 clamp(20px, 3vw, 30px) / 1.2 "Songti SC", "STSong", "Noto Serif SC", serif;
+  font: 600 clamp(20px, 3vw, 30px) / 1.2 "Songti TC", "Noto Serif TC", "Songti SC", "STSong", "Noto Serif SC", serif;
   letter-spacing: 0.32em;
   padding-left: 0.32em;
   opacity: 0;
@@ -3792,7 +3792,7 @@ a:hover .mark-needle,
   place-content: center;
   justify-items: center;
   gap: 8px;
-  font: 700 72px "Songti SC", serif;
+  font: 700 72px "Songti TC", "Noto Serif TC", "Songti SC", serif;
   transition: opacity 0.4s;
 }
 .splash-static small {

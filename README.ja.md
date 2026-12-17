@@ -10,7 +10,7 @@
 
 7,298 の IELTS 頻出語 · 専用シーンイラスト · 英米音声例文 · FSRS 間隔反復
 
-[**Web 版を無料で試す ↗**](https://0xlei.tech/words/)　 /　 [48 秒紹介動画](docs/assets/launch.mp4)　 /　 [データセット](data/)　 /　 [简体中文](README.md)　 /　 [繁體中文](README.zh-TW.md)　 /　 [English](README.en.md)　 /　 [한국어](README.ko.md)
+[**Web 版を無料で試す ↗**](https://0xlei.tech/words/)　 /　 [48 秒紹介動画](docs/assets/launch.mp4)　 /　 [データセット](data/)　 /　 [繁體中文](README.md)　 /　 [繁體中文 (概要)](README.zh-TW.md)　 /　 [English](README.en.md)　 /　 [한국어](README.ko.md)
 
 <br>
 
